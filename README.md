@@ -1,4 +1,5 @@
 Pick Your Cats of the day!
+
 Interactive gallery displaying images from an external API (TheCatAPI). The application runs on Vue 3 — a tool perfectly designed to merge HTML, JS,
 and CSS into one of the most effective frameworks available for every coder, regardless of their skill level.
 
