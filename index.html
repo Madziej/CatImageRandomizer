@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick Your cats of the day!</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.prod.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>Cat Randomizer!</h1>
+
+        <gallery-component
+         v-bind:images="images"
+         v-bind:loading="loading"
+         v-bind:limit="limit"
+          v-on:image-clicked="openModal"
+        ></gallery-component>
+
+        <div class="button-container">
+            <button class="refresh-btn" v-on:click="refreshImages">
+                Refresh Gallery
+            </button>
+        </div>
+
+        <modal-component
+         v-bind:image="modalImage"
+         v-bind:is-open="isModalOpen"
+         v-on:close="closeModal"
+        ></modal-component>
+
+    </div>
+    
+    <script src="catService.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
